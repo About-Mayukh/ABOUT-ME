@@ -1,15 +1,19 @@
-name: Deploy WanderSpot to GitHub Pages
+name: Deploy Mayukh Dey Portfolio to GitHub Pages
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,17 +26,13 @@ jobs:
       - run: npm ci
       - name: Build
         run: npm run build
-        env:
-          VITE_BASE: /travel-info-mayukh/
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://frkbhfszgxbgyfbctuln.supabase.co' }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZya2JoZnN6Z3hiZ3lmYmN0dWxuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMDczMDQsImV4cCI6MjExMDU4MzMwNH0.KH9FLkiM_TjQMY_4Gv25QQdzcEWa_-NSr4TqxQ7ZZXY' }}
-          VITE_UNSPLASH_ACCESS_KEY: ${{ secrets.VITE_UNSPLASH_ACCESS_KEY }}
       - name: Add SPA fallback
         run: cp dist/index.html dist/404.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
   deploy:
     needs: build
     runs-on: ubuntu-latest

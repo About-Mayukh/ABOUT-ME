@@ -1,87 +1,35 @@
-# About WanderSpot: Design & Architectural Decisions
+# About Mayukh Dey Portfolio — Design & Architecture
 
-## 1. Executive Summary
-**WanderSpot** is a comprehensive, production-grade tourism platform that addresses common pain points encountered by travellers: discovering prime local attractions, calculating realistic driving road travel times and costs from their starting location, reviewing authentic unedited community photos, and planning day-by-day itineraries.
-
-This document articulates every major architectural decision, technology selection, API integration rationale, and future expansion pathway.
+## 1. Overview
+This project is a personal scroll-driven portfolio built for **Mayukh Dey** (`https://github.com/About-Mayukh/ABOUT-ME.git`), presenting his journey from **Tajpur, Bankura** to **UEM Kolkata**, the everyday tools and foundations he works with, and direct ways to connect—without fabricated credentials or exaggerated engineering claims.
 
 ---
 
-## 2. Features & Rationale
+## 2. Core Design Decisions
 
-### A. Locked Search on Landing Page
-- **Decision:** The search bar on the landing hero appears disabled with a lock icon. Clicking it displays a toast notice: *"Please log in to search"*.
-- **Rationale:** Protects catalog API bandwidth and user context. Guarantees that search queries can immediately access user geolocation, personal favorites, and itinerary history without anonymous state mismatch.
+### A. Original Photography & Seamless Blending
+- **Portrait (`public/images/mayukh-portrait.jpg`)**: Monochrome treatment with nested vertical linear and elliptical radial CSS masks (`.portrait-mask-vertical`, `.portrait-mask-radial`) so hair, shoulders, and clothing dissolve seamlessly into `#000000` without modifying facial features.
+- **Hero Cosmic Composition**: Combines `hero-galaxy.jpg` (clockwise spin), `hero-moon.jpg` (`180°` rotated stationary crescent), `hero-earth-bw.png` (bottom-left horizon), `rock-1.png` + `rock-2.jpg`–`rock-5.jpg` (5 floating space rocks), and `hero-comet.png` (corner-to-corner meteor sweep) using `mix-blend-screen` and radial edge masks.
+- **Earth Globe (`public/images/earth-globe.jpg`)**: Isolated via `radial-gradient(circle closest-side at 50% 50%, ...)` inside `.earth-mask-feathered` so the planet rotates smoothly clockwise without square corners or artificial sphere holograms.
+- **Origin & Now Visuals**: `origin-bankura.jpg`, `origin-kolkata.png`, `now-code-panel.png`, and `now-uem-campus.jpg` (`1024×571`) use `.origin-mask-x`, `.origin-mask-y`, and `.space-float-wave-a` / `.space-float-wave-b` floating wave motion.
 
-### B. Strict Email & Password Auth (No Social Logins)
-- **Decision:** Authentication relies solely on Supabase Auth via email and password. Google or external OAuth providers were deliberately excluded.
-- **Rationale:** Ensures complete privacy control, eliminates third-party developer console dependencies for the student owner, and keeps identity management simple, transparent, and portable across standard PostgreSQL schemas.
+### B. Non-Conflicting Bidirectional GSAP Scroll Choreography
+- Intro reveal tweens and scroll-scrubbed exit/entry tweens are placed on separate nested DOM wrappers with linear (`ease: 'none'`) `ScrollTrigger` scrubs (`invalidateOnRefresh: true`) so animations remain visibly active through the viewport and reverse accurately when scrolling up.
+- `EarthSection` (`#earth-orbit`) uses a temporary GSAP `pin: true` (`+=130%`) and exits completely before releasing into `SkillsSection`.
+- `SkillsSection` (`#skills`) pairs a rolling orbital ring (entering from left) with a cursor-hold pause and full-details card (entering from right).
+- `ContactSection` (`#contact`) animates cards alternately from left → right → left (`-320px`, `+320px`, `-320px`).
+- `FinalSection` (`#journey`) applies a scroll-scrubbed zoom-out (`scale: 2.35 → 1`) strictly to the headline and supporting text wrapper.
 
-### C. Role-Based Admin Enforcement
-- **Decision:** Admin login uses the same Supabase Auth instance, but queries `profiles.role = 'admin'`. Non-admin users are logged out with an immediate access restriction warning.
-- **Rationale:** Separation of concerns. Prevents privilege escalation while avoiding maintaining dual authentication databases. Row Level Security policies enforce that only `role = 'admin'` can alter spots or perform moderation.
+### C. Background MP3 Audio System
+- Managed by `src/hooks/useSpaceAudio.js` and `src/components/ui/AudioController.jsx` using `public/audio/space-theme.mp3`.
+- Attempts autoplay on page load with smooth `requestAnimationFrame` volume fades (`0 → 0.55`), registers one-time first-gesture unlock listeners when browser autoplay policy suspends playback, pauses/resumes on `visibilitychange` and `pagehide`, and persists mute preference in `sessionStorage` via a single bottom-right speaker button.
 
-### D. Road Distance & Driving Travel Duration with Haversine Fallback
-- **Decision:** Detail pages call the Open Source Routing Machine (OSRM) driving API (`router.project-osrm.org`) using `lon,lat` order. If OSRM fails or exceeds 5 seconds, it silently falls back to straight-line Haversine distance with an informative indicator.
-- **Rationale:** Straight-line distances drastically underestimate travel time in mountainous areas (e.g. Darjeeling, Munnar) or coastal detours (e.g. Digha). OSRM provides real turn-by-turn road distance. The strict 5-second timeout and Haversine fallback ensure the page never hangs or crashes even if public routing servers experience latency.
-
-### E. User-Uploaded Photo Gallery with Lightbox & 5MB Limit
-- **Decision:** Visitors can upload real photos up to 5 MB into the public `spot-photos` Supabase storage bucket under `{user_id}/{filename}`. A smooth lightbox provides zoom and swipe navigation.
-- **Rationale:** Marketing photos often mask real crowd levels or maintenance states. Authentic visitor photos build credibility. The 5MB limit and client-side MIME check prevent storage exhaustion and malicious file payloads.
-
-### F. Day-Wise Trip Planner with Drag-and-Drop
-- **Decision:** Travelers can organize spots into multi-day itineraries, drag to reorder visits, and review total ticket costs and consecutive road travel distance.
-- **Rationale:** Sightseeing is intrinsically multi-stop. Providing an interactive itinerary planner turns a discovery engine into an end-to-end trip companion.
-
-### G. Live Weather via Open-Meteo
-- **Decision:** Spot detail pages display real-time temperature, condition icons, wind speed, humidity, and "Best Time to Visit" guidance from Open-Meteo.
-- **Rationale:** Open-Meteo requires no API key, has no rate-limit hurdles for open-source apps, and provides precise hourly and current meteorological data across global coordinates.
+### D. Mobile Responsiveness, Starfield Optimization & Fallbacks
+- `src/hooks/useDeviceCapabilities.js` inspects viewport width, `prefers-reduced-motion`, WebGL support, and low-power hints (`hardwareConcurrency`, `deviceMemory`, `saveData`).
+- `SpaceScene.jsx` renders a pure `#000000` dual-layer monochrome `StarField` (`420` stars on mobile lite 3D vs `1500` on desktop), falling back to `SpaceFallback.jsx` on reduced-motion, low-power, or non-WebGL browsers.
 
 ---
 
-## 3. Technology Stack Decisions
+## 3. Build & Chunk Optimization
 
-| Technology | Selection Rationale |
-|---|---|
-| **React 18 + Vite** | Blazing-fast Hot Module Replacement (HMR), lightweight build output, and component-driven architecture. |
-| **HashRouter** | Critical for GitHub Pages static hosting. Standard browser history routing results in HTTP 404 errors on browser page reloads when hosted on static object stores without server-side rewrite rules. |
-| **Tailwind CSS** | Utility-first CSS ensuring minimal production bundle size through tree-shaking, seamless dark-mode toggling, and clean maintenance. |
-| **Framer Motion** | Declarative layout animations, 3D card tilt physics, smooth exit transitions with `AnimatePresence`, and native `prefers-reduced-motion` compliance. |
-| **Leaflet + OpenStreetMap** | Open-source map rendering with zero mandatory billing or proprietary API key requirements (unlike Google Maps Platform). |
-| **Supabase** | Open-source Firebase alternative providing PostgreSQL relational database, Row Level Security, instant Auth, and S3-compatible Storage. |
-
----
-
-## 4. External APIs & Architecture
-
-1. **OSRM (Open Source Routing Machine):**
-   - Profile: Driving
-   - URL: `https://router.project-osrm.org/route/v1/driving/{userLng},{userLat};{spotLng},{spotLat}?overview=false`
-   - Cache: In-memory keyed by user coordinate pair and spot coordinate pair to prevent redundant network calls.
-
-2. **Open-Meteo:**
-   - Free, open weather API utilizing WMO weather codes.
-   - Converts numeric codes into readable sky conditions and travel tips.
-
-3. **OpenStreetMap Nominatim:**
-   - Fallback geocoder when browser geolocation permission is denied.
-   - Enforces strict compliance: only triggered on Enter/Search button click, never on typing keystrokes, with a 1-second rate-limiter.
-
-4. **Unsplash API (Admin Only):**
-   - Used exclusively inside the Admin spot editor to pick high-resolution cover photos.
-   - Strictly honors Unsplash Developer Guidelines: renders photographer attribution and triggers the mandatory `download_location` endpoint.
-
----
-
-## 5. Future Scope & Roadmap
-
-1. **Online Payment Gateway Integration:**
-   - Integrate Razorpay or Stripe for real entry ticket purchases, QR-code entry passes, and automated booking receipts.
-2. **Hotel & Transport Booking:**
-   - Partner with local cab aggregators, train booking APIs, and boutique homestays near each tourist spot.
-3. **Multi-Language Support (i18n):**
-   - Provide multilingual localization (Hindi, Bengali, Spanish, French, German) to assist international and regional travellers.
-4. **Offline Progressive Web App (PWA) Mode:**
-   - Service worker caching of itinerary maps, emergency contact numbers, and saved spot details when travelling in remote zero-network zones.
-5. **AI-Powered Trip Generator:**
-   - Integrate Gemini Interactions API to automatically synthesize customized 3-day or 5-day itineraries tailored to traveler budget, travel pace, and party size.
+`vite.config.js` splits vendor dependencies into `three-vendor`, `r3f-vendor`, `motion-vendor`, and `react-vendor` with `chunkSizeWarningLimit: 800` for clean caching and zero build warnings.

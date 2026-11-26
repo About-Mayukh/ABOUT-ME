@@ -1,62 +1,50 @@
-# WanderSpot 🗺️✨
+# MAYUKH DEY — BEYOND THE ORDINARY.
 
-> Discover prime tourist spots of any area, read authentic visitor reviews, see exact driving road distances and durations from your current location, inspect live weather, and view community photos with a lightbox.
-
-Designed and engineered for travellers, with clean, commented, beginner-friendly code ideal for first-year B.Tech students and software engineering enthusiasts.
+> A cinematic, scroll-driven 3D personal portfolio website for **Mayukh Dey**, a first-year B.Tech Computer Science and Engineering student at **UEM Kolkata** specializing in IoT, Cyber Security & Blockchain Technology.
 
 ---
 
-## 🚀 Quick Start Guide
+## Visual Identity & Experience
 
-### 1. Prerequisites
-- **Node.js** (v18 or higher recommended; v20 LTS preferred)
-- **npm** (v9+)
-- A modern web browser with geolocation support
+- **Theme**: Pure black (`#000000`) backdrop, white and silver typography, matte-black cards with subtle grey borders, monochrome photography, and a Three.js starfield canvas.
+- **Scroll Storytelling**: Smooth scrolling powered by **Lenis** and synchronized with **GSAP ScrollTrigger** across every section.
+- **Hero Cosmic Composition (`#home`)**:
+  - Preserved original B&W portrait (`public/images/mayukh-portrait.jpg`) with vertical + radial alpha feathering and subtle mouse/touch parallax.
+  - Clockwise-rotating spiral galaxy (`hero-galaxy.jpg`), 180°-rotated stationary crescent moon (`hero-moon.jpg`), bottom-left monochrome Earth horizon (`hero-earth-bw.png`), five floating high-resolution space rocks (`rock-1.png`, `rock-2.jpg`–`rock-5.jpg`), and a smaller diagonal shooting comet (`hero-comet.png`).
+  - Slow post-load entrance followed by outward scroll dispersion when scrolling down (reversible on scroll up).
+- **Background Soundtrack**:
+  - Plays `public/audio/space-theme.mp3` via HTML5 Audio (`useSpaceAudio.js`) with smooth `requestAnimationFrame` fades, autoplay on load with first-gesture unlock fallback, `visibilitychange` / `pagehide` pause & resume, and a single bottom-right mute/unmute speaker button (`AudioController.jsx`) saved in `sessionStorage`.
 
-### 2. Installation
-Clone the repository and install dependencies:
+---
+
+## Website Sections
+
+1. **Introduction (`#home`)** — Full-screen cosmic black hero with Mayukh Dey's portrait, `"BEYOND THE ORDINARY."` headline, and `SCROLL DOWN` action.
+2. **Origin (`#origin`)** — `"WHERE I'M FROM"` highlighting `TAJPUR, BANKURA` to `KOLKATA` alongside floating/waving monochrome visuals (`origin-bankura.jpg`, `origin-kolkata.png`) that appear and exit cleanly on scroll.
+3. **Earth Orbit (`#earth-orbit`)** — Pinned GSAP `ScrollTrigger` experience showcasing the full-globe Earth photograph (`earth-globe.jpg`) with continuous clockwise rotation and smooth scroll-controlled scale and exit before releasing to the next section.
+4. **Skills (`#skills`)** — `"TOOLS I WORK WITH"` featuring a continuous clockwise rolling orbital ring of custom SVG tool logos (`MS Word`, `Excel`, `PowerPoint`, `VS Code`, `React`, `Redis`, `Prompt Engineering`) entering from the left and an interactive full-details card entering from the right; holding the cursor on any logo pauses the orbit and reveals its details.
+5. **Now (`#now`)** — `"FIRST-YEAR B.TECH CSE"` (`IoT, Cyber Security & Blockchain Technology`, `UEM KOLKATA`) framed by floating/waving monochrome visuals (`now-code-panel.png`, `now-uem-campus.jpg`) with bidirectional scroll entrance and exit.
+6. **Connect (`#contact`)** — `"LET'S CONNECT."` staggered contact cards (`GitHub`, `LinkedIn`, `Email`) sliding in alternately from left → right → left on scroll.
+7. **Final Experience (`#journey`)** — `"THE JOURNEY NEVER ENDS."` with text-only zoom-out on scroll over the rotating Earth (`earth-globe.jpg`), a `BACK TO THE BEGINNING` button, and footer (`© 2026 MAYUKH DEY | DESIGNED WITH CURIOSITY.`).
+
+---
+
+## Quick Start
+
+### Prerequisites
+- **Node.js** v18+ (v20 LTS recommended)
+- **npm** v9+
+
+### Installation & Local Development
 ```bash
-git clone https://github.com/USERNAME/wanderspot.git
-cd wanderspot
+git clone https://github.com/About-Mayukh/ABOUT-ME.git
+cd ABOUT-ME
 npm install
-```
-
-### 3. Environment Variables
-Create a `.env` file in the project root (or copy `.env.example`):
-```bash
-cp .env.example .env
-```
-Populate the keys:
-```env
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
-VITE_UNSPLASH_ACCESS_KEY=your-unsplash-access-key
-```
-> **Note:** If Supabase keys are left empty, WanderSpot seamlessly operates in high-fidelity demo mode with pre-seeded tourist spots across 5 famous Indian destinations (Darjeeling, Jaipur, Digha, Goa, Munnar) so you can immediately explore and test all features without configuration.
-
-### 4. Supabase Setup (Database, Security & Storage)
-To connect your own remote Supabase database:
-1. Create a free project at [supabase.com](https://supabase.com).
-2. Open the **SQL Editor** in your Supabase dashboard.
-3. Run `supabase/schema.sql` to create tables, automatic user profile triggers, and strict Row Level Security (RLS) policies.
-4. Run `supabase/storage.sql` to initialize the `spot-photos` public storage bucket and upload policies.
-5. Run `supabase/seed.sql` to populate sample spots, reviews, and community photos.
-6. Copy your **Project URL** and **anon public key** from `Project Settings > API` into your `.env` file.
-
-### 5. Creating Your First Administrator
-1. Sign up on WanderSpot via **User Login** using your email address (e.g. `admin@wanderspot.com`).
-2. Go to your Supabase Dashboard > **Table Editor** > `profiles` table.
-3. Locate your user row and change the `role` column from `'user'` to `'admin'`.
-4. Now you can sign in via **Admin Login** to access the complete Admin Control Center!
-
-### 6. Development Server
-Start the local Vite development server:
-```bash
 npm run dev
 ```
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open the local Vite URL printed in your terminal (default `http://localhost:5173`).
 
-### 7. Production Build & Preview
+### Production Build & Preview
 ```bash
 npm run build
 npm run preview
@@ -64,22 +52,18 @@ npm run preview
 
 ---
 
-## 🛠️ Technology Stack
-- **Frontend:** React 18 + Vite
-- **Routing:** React Router v6 (`HashRouter` for zero-configuration static GitHub Pages compatibility)
-- **Styling:** Tailwind CSS with teal & sunset-orange palette, dark/light theme persistence
-- **Animations:** Framer Motion (page transitions, 3D tilt hover cards, count-ups, prefers-reduced-motion)
-- **Maps:** Leaflet & OpenStreetMap tiles (`react-leaflet`)
-- **Backend & Storage:** Supabase Auth (email/password), PostgreSQL with RLS, Supabase Storage
-- **Routing & Driving Distance:** OSRM Public Server with 5-second timeout and Haversine formula fallback
-- **Weather:** Open-Meteo Live Forecast API (no API key required)
-- **Geocoding Fallback:** OpenStreetMap Nominatim
-- **Admin Photo Search:** Unsplash Developer API with photographer attribution & download triggers
-- **Hosting:** GitHub Pages via GitHub Actions CI/CD workflow
+## Technology Stack
+
+- **Framework**: React 18 + Vite 5 (`manualChunks` vendor splitting)
+- **3D Starfield**: Three.js + React Three Fiber (`@react-three/fiber`) + `@react-three/drei`
+- **Animation & Scroll**: GSAP (`ScrollTrigger`) + Lenis
+- **Styling & Icons**: Tailwind CSS + Lucide React
+- **Audio**: HTML5 Audio (`public/audio/space-theme.mp3` managed by `src/hooks/useSpaceAudio.js`)
 
 ---
 
-## 📖 Documentation Index
-- [`ABOUT.md`](./ABOUT.md): Comprehensive architectural decisions, feature reasons, API details, and future roadmap.
-- [`about-folders.md`](./about-folders.md): Directory and file structure breakdown explaining the single responsibility of every file.
-- [`GITHUB_PAGES_DEPLOY.md`](./GITHUB_PAGES_DEPLOY.md): Step-by-step GitHub Pages automated deployment instructions, repository secrets setup, and troubleshooting guide.
+## Contact
+
+- **GitHub**: [github.com/About-Mayukh](https://github.com/About-Mayukh)
+- **LinkedIn**: [linkedin.com/in/mayukh-dey-b52968410](https://www.linkedin.com/in/mayukh-dey-b52968410/)
+- **Email**: `mayukhdey9920.apple@gmail.com`
