@@ -63,7 +63,5 @@ npm run preview
 ---
 
 ## Contact
-
-- **GitHub**: [github.com/About-Mayukh](https://github.com/About-Mayukh)
 - **LinkedIn**: [linkedin.com/in/mayukh-dey-b52968410](https://www.linkedin.com/in/mayukh-dey-b52968410/)
 - **Email**: `mayukhdey9920.apple@gmail.com`
