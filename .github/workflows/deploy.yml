@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - name: Build
         run: npm run build
+        env:
+          VITE_BASE: /ABOUT-ME/
       - name: Add SPA fallback
         run: cp dist/index.html dist/404.html
       - uses: actions/configure-pages@v5

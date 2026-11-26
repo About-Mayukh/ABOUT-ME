@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const MUTE_STORAGE_KEY = 'mayukh_portfolio_audio_muted';
-const AUDIO_SRC = '/audio/space-theme.mp3';
+const AUDIO_SRC = `${import.meta.env.BASE_URL}audio/space-theme.mp3`;
 const TARGET_VOLUME = 0.55;
 
 function readSessionBool(key, fallback) {
